@@ -23,22 +23,23 @@ style: |
 
 ---
 
-## Cahier des charges global
+# Cahier des charges global
 
 - Développer une application python permettant la lecture de données météo, leur manipulation ainsi que leur visualisation avec une mission globale donnée.
 
 ---
-## Les Missions au choix :
+
+# Les Missions au choix :
 
 ### 1. Prévision des risques sur cumuls de pluie
-- Fournir des cumuls sur différents intervalles ( ex: 1h, 6h 12h et 24h )
+- Fournir des cumuls sur différents intervalles (ex : 1h, 6h, 12h et 24h)
 - Créer un risque en fonction d'une combinaison de seuils (ex : RR1 > 10mm).
 
 
 
 ### 2. Humidex et Windchill
 - Création des indicateurs de température ressentie.
-Le premier est utilisé en période estivale. Le second en période hivernale.
+Le premier est utilisé en période estivale, le second en période hivernale.
 
 ---
 
@@ -46,20 +47,20 @@ Le premier est utilisé en période estivale. Le second en période hivernale.
 - Calculer le facteur de charge prévu d'une éolienne en fonction de la force du vent.
 
 ### 4. Synthèse de données météorologiques
-- Mettre en place l'équivalent de l'application web de MétéoFrance pour une zone donnée (ou autre, par exemple bulletin météo à portée nationale).
+- Mettre en place l'équivalent de l'application web de MétéoFrance pour une zone donnée.
 
 
 
-Pour chacune de ces missions, il faudra développer des visualisations spécifiques qui pourront afficher les résultats à partir de jeux de données variées et pour des zones géographiques précises.
+Pour chacune de ces missions, il faudra développer des visualisations spécifiques qui pourront afficher les résultats à partir de jeux de données variés et pour des zones géographiques précises.
 
 ---
 # **Les données à dispositions**
 Vous disposerez de trois types de données :
-- des données de prévision déterministe AROME à 1.3km de résolution (grille EUR1S100) pour des échéances allant jusqu'à 50h.
+- Des données de prévision déterministe AROME à 1.3km de résolution (grille EUR1S100) pour des échéances allant jusqu'à 50h.
 **Nomenclature** : `arome_forecast_{day.strftime('%Y%m%d%H')}.nc`
-- des données de prévision ensembliste AROME à 2.5 km de résolution (grille EUR1S040) pour des échéances allant jusqu'à 50h. L'ensemble possède 25 membres différents. Chaque membre est dans un fichier spécifique.
+- (Optionnel :) des données de prévision ensembliste AROME à 2.5 km de résolution (grille EUR1S040) pour des échéances allant jusqu'à 50h. L'ensemble possède 25 membres différents. Chaque membre est dans un fichier spécifique.
 **Nomenclature** : `arome_forecast_{day.strftime('%Y%m%d%H')}_mb_{str(X).zfill(3)}.nc` où X est le numéro du membre.
-- des masques (remplis de 1 et de NaN) délimitant différents types de zones géographiques (avec ou non un nom).
+- Des masques (remplis de 1 et de NaN) délimitant différents types de zones géographiques (avec ou non un nom).
 
 ---
 # **Contenu des fichiers AROME**
@@ -180,11 +181,10 @@ Créez un objet capable de manipuler vos données en fonction des besoins de vot
 
 Vous pouvez commencer par discuter en groupe et écrire le détail des fonctionnalité que vous allez devoir implémenter pour mener à bien vos objectifs.
 
-
-<!--
 ---
+<style scoped>section { font-size: 26px; }</style>
 
-### **Cahier des charges :**
+### **Exemple de cahier des charges :**
 1. **Classe `WeatherDataManipulator`** :
    - Créez une classe `WeatherDataManipulator` qui permet de filtrer les données en fonction d’une plage temporelle (par exemple, janvier 2024).
    - Implémentez une méthode pour calculer la température moyenne sur la période sélectionnée.
@@ -193,26 +193,29 @@ Vous pouvez commencer par discuter en groupe et écrire le détail des fonctionn
 2. **Testez la classe** :
    - Testez la classe en appliquant les filtres temporels et en calculant les anomalies sur un jeu de données exemple.
 
-### **Objectifs :**
+### **Objectifs associés :**
 - Manipuler les jeux de données avec `xarray` pour effectuer des calculs statistiques.
 - Apprendre à filtrer des données temporelles et calculer des anomalies.
 
 ---
+<style scoped>section { font-size: 23px; }</style>
 
 ## **Module 4 : Visualisation des Données Météo**
 
-### **Cahier des charges :**
+### **Exemple de cahier des charges :**
 1. **Classe `WeatherDataVisualizer`** :
    - Créez une classe `WeatherDataVisualizer` capable d'afficher des graphiques avec `matplotlib` pour les données météo.
-   - Ajoutez une méthode pour visualiser la température moyenne sur une période donnée avec un **colormap** de votre choix.
-   - Ajoutez une autre méthode pour visualiser les anomalies de température avec un **colormap** différent.
+   - Ajoutez une méthode pour visualiser la température moyenne sur une période donnée avec une **colormap** de votre choix.
+   - Ajoutez une autre méthode pour visualiser les anomalies de température avec une **colormap** différente.
 
 2. **Testez la classe** :
    - Testez la classe en générant des graphiques pour la température moyenne et les anomalies de température à l'aide de données d'exemple.
 
-### **Objectifs :**
+### **Objectifs associés :**
 - Apprendre à visualiser des données avec `matplotlib` et à personnaliser les graphiques.
 - Utiliser des `colormap` pour rendre les graphiques plus intuitifs et informatifs.
+
+<!--
 
 ---
 
@@ -278,3 +281,28 @@ Vous pouvez commencer par discuter en groupe et écrire le détail des fonctionn
 - **Commentaires et documentation** : Chaque classe et fonction doit être bien documentée. Commentez votre code pour expliquer ce que chaque partie fait.
 - **Propreté du code** : Votre code doit être lisible, bien structuré et suivre les bonnes pratiques de programmation Python (PEP 8).
 - **Modularité** : Divisez votre code en petites fonctions ou méthodes qui réalisent des tâches spécifiques, ce qui rendra votre code plus maintenable et réutilisable.
+- **Historisation** : Votre travail doit être historisé avec git, avec des messages de commits clairs.
+
+---
+
+### Evaluation
+
+- Présentation du projet
+- Démonstration en live de votre outil
+- Une planche sur les problèmes, solutions éventuelles et perspectives
+- Des questions sur le code développé seront posées à chaque membre du groupe
+
+---
+<style scoped>section { font-size: 26px; }</style>
+
+## Compétences évaluées
+
+C 5.4. Manager un projet complexe en respectant les délais et le budget
+ - 5.4.1 Planifier un projet en priorisant les tâches avec les participants et bénéficiaires en fonction de la valeur ajoutée pour le projet.
+ - 5.4.6 Évaluer les résultat du projet en les comparant aux objectifs fixés, et analyser les points à améliorer pour les futurs projets.
+
+C 5.5. Développer les outils nécessaires à l'analyse, la production, la visualisation et la diffusion de l'information météo-climatique
+ - 5.5.1 Programmer un code propre, structuré et utilisant des conventions de nommage conformes aux standards de développement
+ - 5.5.2 Décomposer le code en modules réutilisables en créant des fonctions et des classes qui peuvent être appliquées à des projets similaires
+ - 5.5.3 Tester et déboguer les scripts développés
+ - 5.5.4 Documenter le code et les outils créés pour faciliter leur réutilisation par d'autres collègues ou étudiants
