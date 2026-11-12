@@ -2,11 +2,11 @@ Les éoliennes ont un rendement dépendant de la vitesse du vent (en m/s). Lorsq
 Lorsque le vent est trop important, les éoliennes ne produisent pas non plus. 
 
 
-Pour représenter cette dépendance on peut utiliser une suite d'interolation linéaire (entre deux vitesses de vent).
+Pour représenter cette dépendance on peut utiliser une suite d'interpolations linéaires (entre deux vitesses de vent).
 
-Le tableau suivant présente les interpolations linéaires utilisées ainsi que les bornes de validité des interoilations linéaires. 
+Le tableau suivant présente les interpolations linéaires utilisées ainsi que les bornes de validité des interpolations linéaires. 
 
-La courbe de rendement éolien est, pour une vitesse de vent donnée par : 
+La courbe de rendement éolien est, pour une vitesse de vent $x$, donnée par : 
 $$
 f(x) = a x  + b
 $$
