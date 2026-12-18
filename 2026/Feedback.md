@@ -15,9 +15,11 @@
 # 03 - Python et Numpy
 
 - On pourrait rallonger cette partie si besoin
+- Leur expliquer qu'il y a une continuité au long des séances, faire un dossier bien rangé et qu'on ne galèrera pas à retrouver.
 
 # 04 - La Station (pandas)
 
+- Dès ce cours, leur faire utiliser VSCode.
 - [x] Expliquer ce qu'est un "dataframe"
 - Donner le lien vers la doc pandas?
 - Renommer `read_station_data()` en `select_station_data()` or `extract_...`
@@ -41,3 +43,21 @@
 
 # 06 - xarray
 - Remove str in {} in f-string
+
+# 07 git
+- Fichier .gitignore : coucou.gitignore par exemple ?
+- Expliquer plus clairement les trois états d'un fichier : suivi, modifié, indexé.
+- Expliquer les stratégies de fusion : fast-forward, rebase, validation de fusion.
+- Pour un premier usage de git, se concenter sur l'usage en local monobranche, éventuellement avec une branche distante.
+
+# 08 - projets
+- Dans PDF sur les masques, fonction mask: xr.DataSet -> mask: xr.DataArray. Input should be renamed masks
+- Dans consignes data_loader: adapter cahier des charges, supprimer deuxième point par exemple.
+- Rappeler le chemin des données : /home/newton/horsenm/destouchesm/COURS_CS/data. Dire de ne pas utiliser le premier fichier et la prévision d'ensemble dans un premier temps.
+- Next time: explain if __name__ = "__main__"
+- explain VSCode with venv (trust folder, have python Microsoft extension installed)
+- Show VSCode with git.
+- Prepare a couple of slides for each session. To be introduced late : CLI with argparse, ruff setup.
+- first, code, then class
+- Explain minimal output : a script with variables defined at top-level. Then: functions, classes, import modules, argparse for cli...
+- Git: travailler en mono-branche, tout le monde sur la branche main. Configurer git config --global pull.rebase true, git config --global core.editor gedit
